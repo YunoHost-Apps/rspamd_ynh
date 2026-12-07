@@ -22,6 +22,7 @@ jobs:
 
     env:
       BRANCH_NAME: ${{ github.event.ref }}
+      BRANCH_NAME_SHORT: ${{ github.event.ref_name }}
       GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
       GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
@@ -59,7 +60,7 @@ jobs:
       - name: Add warning comment on PR
         if: hashFiles('missing_sha.txt') != ''
         run: |
-          gh pr comment "${BRANCH_NAME}" --body \
+          gh pr comment "${BRANCH_NAME_SHORT}" --body \
           "⚠️ One or more SHA256 values could not be calculated and were set to an empty string.
 
           Please check the generated package URLs in Rspamd repo."
