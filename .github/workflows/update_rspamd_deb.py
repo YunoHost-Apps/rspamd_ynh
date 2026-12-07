@@ -236,7 +236,7 @@ def main() -> None:
     logger.info("Updated %s successfully", MANIFEST_PATH)
 
     if missing_sha:
-        Path("missing_sha.txt").touch(
+        Path("missing_sha.txt").touch()
 
 if __name__ == "__main__":
     try:
