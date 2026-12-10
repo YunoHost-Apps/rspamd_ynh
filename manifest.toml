@@ -55,17 +55,17 @@ ram.runtime = "50M"
 
     [resources.sources.deb_trixie]
     amd64.url = "https://rspamd.com/apt-stable/pool/main/r/rspamd/rspamd_4.3.2-1~7198a00~trixie_amd64.deb"
-    amd64.sha256 = ""
+    amd64.sha256 = "8cf0bae6bafc5b7536824647a0dc8f2549fe8e129e9c264928b3b0bd3aa14b24"
     arm64.url = "https://rspamd.com/apt-stable/pool/main/r/rspamd/rspamd_4.3.2-1~7198a00~trixie_arm64.deb"
-    arm64.sha256 = ""
+    arm64.sha256 = "bf7c76a697e9224c6d48530cd365b5836070600b29395247338c4e1a1d1792a9"
     extract = false
     rename = "rspamd.deb"
 
     [resources.sources.deb_bookworm]
     amd64.url = "https://rspamd.com/apt-stable/pool/main/r/rspamd/rspamd_4.3.2-1~7198a00~bookworm_amd64.deb"
-    amd64.sha256 = ""
+    amd64.sha256 = "a70bded3480dcf804343ab755e63a353a90ff34683ce8788abb3aeaf4a808840"
     arm64.url = "https://rspamd.com/apt-stable/pool/main/r/rspamd/rspamd_4.3.2-1~7198a00~bookworm_arm64.deb"
-    arm64.sha256 = ""
+    arm64.sha256 = "b9c08b7400e22b593b1d6afce3aa84085812a377f848cbcaf2cfb479ec7eb2d2"
     extract = false
     rename = "rspamd.deb"
 
