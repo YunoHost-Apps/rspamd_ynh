@@ -6,6 +6,7 @@ on:
 
 permissions:
   contents: write
+  pull-requests: write
 
 concurrency:
   group: rspamd-deb-${{ github.event.ref }}
@@ -23,6 +24,7 @@ jobs:
     env:
       BRANCH_NAME: ${{ github.event.ref }}
       GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
     steps:
       - name: Checkout the newly created branch
@@ -54,3 +56,13 @@ jobs:
           git add manifest.toml
           git commit -m "chore: update Rspamd deb URLs and checksums"
           git push origin "HEAD:${BRANCH_NAME}"
+
+      - name: Add warning comment on PR
+        if: hashFiles('missing_sha.txt') != ''
+        run: |
+          BRANCH_NAME_SHORT="${BRANCH_NAME#refs/heads/}"
+          
+          gh pr comment "${BRANCH_NAME_SHORT}" --body \
+          "⚠️ One or more SHA256 values could not be calculated and were set to an empty string.
+
+          Please check the generated package URLs in Rspamd repo."

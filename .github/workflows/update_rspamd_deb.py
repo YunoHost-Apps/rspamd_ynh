@@ -184,6 +184,7 @@ def main() -> None:
     with MANIFEST_PATH.open("r", encoding="utf-8") as manifest_file:
         manifest = tomlkit.load(manifest_file)
 
+    missing_sha = False
     version = get_version(manifest)
     repository = get_github_repository(manifest)
     tag, short_commit = get_tag_commit(repository, version)
@@ -211,7 +212,17 @@ def main() -> None:
             else:
                 logger.info("%s URL is already up to date", architecture)
 
-            source["sha256"] = sha256sum_of_url(updated_url)
+            try:
+                source["sha256"] = sha256sum_of_url(updated_url)
+            except requests.RequestException as exc:
+                logger.warning(
+                    "Unable to calculate SHA-256 for %s: %s",
+                    updated_url,
+                    exc,
+                )
+                source["sha256"] = ""
+                missing_sha = True
+                
             logger.info(
                 "%s.%s.sha256 = %s",
                 source_name,
@@ -224,6 +235,8 @@ def main() -> None:
 
     logger.info("Updated %s successfully", MANIFEST_PATH)
 
+    if missing_sha:
+        Path("missing_sha.txt").touch()
 
 if __name__ == "__main__":
     try:
