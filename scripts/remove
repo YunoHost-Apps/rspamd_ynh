@@ -1,4 +1,8 @@
 #!/bin/bash
+#
+# shellcheck shell=bash
+# shellcheck disable=SC2154,SC1091
+#
 
 #=================================================
 # IMPORT GENERIC HELPERS
@@ -11,8 +15,8 @@ source /usr/share/yunohost/helpers
 #=================================================
 ynh_script_progression "Removing system configurations related to $app..."
 
-if ynh_hide_warnings yunohost service status $app >/dev/null; then
-    yunohost service remove $app
+if ynh_hide_warnings yunohost service status "$app" >/dev/null; then
+    yunohost service remove "$app"
 fi
 
 # Remove postfix conf tweak

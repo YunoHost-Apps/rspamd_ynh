@@ -1,4 +1,8 @@
 #!/bin/bash
+#
+# shellcheck shell=bash
+# shellcheck disable=SC2154,SC1091,SC2034
+#
 
 #=================================================
 # IMPORT GENERIC HELPERS
@@ -13,11 +17,11 @@ ynh_abort_if_errors
 #=================================================
 
 get__per_user() {
-    ynh_app_setting_get --app=$app --key=per_user
+    ynh_app_setting_get --app="$app" --key=per_user
 }
 
 get__min_learns() {
-    ynh_app_setting_get --app=$app --key=min_learns
+    ynh_app_setting_get --app="$app" --key=min_learns
 }
 
 #=================================================
@@ -26,7 +30,7 @@ get__min_learns() {
 
 set__per_user() {
     ynh_print_info "Saving the new per user classifier setting to $per_user in the Rspamd configuration..."
-    ynh_app_setting_set --key=per_user --value=$per_user
+    ynh_app_setting_set --key=per_user --value="$per_user"
     case "$per_user" in
         0) per_user_value="false" ;;
         1) per_user_value="true" ;;
@@ -37,7 +41,7 @@ set__per_user() {
 
 set__min_learns() {
     ynh_print_info "Saving the new minimum learn to count to perform classification to $min_learns in the Rspamd configuration..."
-    ynh_app_setting_set --key=min_learns --value=$min_learns
+    ynh_app_setting_set --key=min_learns --value="$min_learns"
     per_user=$(ynh_app_setting_get --key=per_user)
     case "$per_user" in
         0) per_user_value="false" ;;
