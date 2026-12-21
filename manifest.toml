@@ -7,7 +7,7 @@ name = "Rspamd"
 description.en = "Spam filtering system"
 description.fr = "Système pour filtrer les spams"
 
-version = "4.3.2~ynh1"
+version = "4.3.4~ynh1"
 
 maintainers = []
 
@@ -48,24 +48,24 @@ ram.runtime = "50M"
 [resources]
     [resources.sources.main]
     # Just used for autoupdate alert
-    url = "https://github.com/rspamd/rspamd/archive/refs/tags/4.3.2.tar.gz"
-    sha256 = "6478e71b469be6a445e86172aa847ab1a85f47800f7be1258dd263ce0f144910"
+    url = "https://github.com/rspamd/rspamd/archive/refs/tags/4.3.4.tar.gz"
+    sha256 = "e75e26d6e345727dcbd83751e7eab416374bbbe9cbcbcaed623a34fbbea40f90"
 
     autoupdate.strategy = "latest_github_release"
 
     [resources.sources.deb_trixie]
-    amd64.url = "https://rspamd.com/apt-stable/pool/main/r/rspamd/rspamd_4.3.2-1~7198a00~trixie_amd64.deb"
-    amd64.sha256 = "8cf0bae6bafc5b7536824647a0dc8f2549fe8e129e9c264928b3b0bd3aa14b24"
-    arm64.url = "https://rspamd.com/apt-stable/pool/main/r/rspamd/rspamd_4.3.2-1~7198a00~trixie_arm64.deb"
-    arm64.sha256 = "bf7c76a697e9224c6d48530cd365b5836070600b29395247338c4e1a1d1792a9"
+    amd64.url = "https://rspamd.com/apt-stable/pool/main/r/rspamd/rspamd_4.3.4-1~861c9d4~trixie_amd64.deb"
+    amd64.sha256 = "98c38b827cf39bc9d51bd9744a79a8048d11493444cf153b6edd2564b60805bc"
+    arm64.url = "https://rspamd.com/apt-stable/pool/main/r/rspamd/rspamd_4.3.4-1~861c9d4~trixie_arm64.deb"
+    arm64.sha256 = "2ffd478f4333a2c9c0cbed4dfa334552bd99550c1afad984159b8b623b9c41ea"
     extract = false
     rename = "rspamd.deb"
 
     [resources.sources.deb_bookworm]
-    amd64.url = "https://rspamd.com/apt-stable/pool/main/r/rspamd/rspamd_4.3.2-1~7198a00~bookworm_amd64.deb"
-    amd64.sha256 = "a70bded3480dcf804343ab755e63a353a90ff34683ce8788abb3aeaf4a808840"
-    arm64.url = "https://rspamd.com/apt-stable/pool/main/r/rspamd/rspamd_4.3.2-1~7198a00~bookworm_arm64.deb"
-    arm64.sha256 = "b9c08b7400e22b593b1d6afce3aa84085812a377f848cbcaf2cfb479ec7eb2d2"
+    amd64.url = "https://rspamd.com/apt-stable/pool/main/r/rspamd/rspamd_4.3.4-1~861c9d4~bookworm_amd64.deb"
+    amd64.sha256 = "863c132109a715eb194cf862bdc2c55f42d34d1dafb407482704ebae9da75d04"
+    arm64.url = "https://rspamd.com/apt-stable/pool/main/r/rspamd/rspamd_4.3.4-1~861c9d4~bookworm_arm64.deb"
+    arm64.sha256 = "da6b1c0dd5bff3a53e434b796d488130d2435481b49c62e3893f0f0ff986144f"
     extract = false
     rename = "rspamd.deb"
 
