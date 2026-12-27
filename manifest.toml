@@ -7,7 +7,7 @@ name = "Rspamd"
 description.en = "Spam filtering system"
 description.fr = "Système pour filtrer les spams"
 
-version = "4.3.4~ynh1"
+version = "4.3.5~ynh1"
 
 maintainers = []
 
@@ -48,8 +48,8 @@ ram.runtime = "50M"
 [resources]
     [resources.sources.main]
     # Just used for autoupdate alert
-    url = "https://github.com/rspamd/rspamd/archive/refs/tags/4.3.4.tar.gz"
-    sha256 = "e75e26d6e345727dcbd83751e7eab416374bbbe9cbcbcaed623a34fbbea40f90"
+    url = "https://github.com/rspamd/rspamd/archive/refs/tags/4.3.5.tar.gz"
+    sha256 = "517f2b539679a016dac3b80b505f170eef8436f6fbf47ed7e90c6fe74095f668"
 
     autoupdate.strategy = "latest_github_release"
 
